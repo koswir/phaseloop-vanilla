@@ -11,6 +11,8 @@ export const dom = {
     exportAlsBtnText: document.getElementById('export-als-btn-text'),
     exportDawProjectBtn: document.getElementById('export-dawproject-btn'),
     exportDawProjectBtnText: document.getElementById('export-dawproject-btn-text'),
+    exportMpcBtn: document.getElementById('export-mpc-btn'),
+    exportMpcBtnText: document.getElementById('export-mpc-btn-text'),
     resetBtn: document.getElementById('reset-btn'),
     loadingIndicator: document.getElementById('loading-indicator'),
     errorMessageDiv: document.getElementById('error-message'),

@@ -101,6 +101,7 @@ function updateWaveformDisplays() {
         dom.exportBtn.disabled = !hasAudio;
         dom.exportAlsBtn.disabled = !hasAudio;
         dom.exportDawProjectBtn.disabled = !hasAudio;
+        dom.exportMpcBtn.disabled = !hasAudio;
         dom.playAllBtn.disabled = !hasAudio;
         updateAudioAndUI();
         updateGlobalZoomButtons();
@@ -169,6 +170,7 @@ export function resetApplicationState(fullReset = true) {
         dom.exportBtn.disabled = true;
         dom.exportAlsBtn.disabled = true;
         dom.exportDawProjectBtn.disabled = true;
+        dom.exportMpcBtn.disabled = true;
         dom.playAllBtn.disabled = true;
     }
 }

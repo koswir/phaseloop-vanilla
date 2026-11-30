@@ -125,6 +125,17 @@ export function findNearestZeroCrossing(audioData, targetTime) {
  * @returns {Blob} A blob representing the new, realigned WAV file.
  */
 export function createRealignedWavBlob(audioData, loopStart, audioContext) {
+    return bufferToWav(createRealignedBuffer(audioData, loopStart, audioContext));
+}
+
+/**
+ * Creates a realigned copy of a loop's AudioBuffer: the audio is rotated so that it starts at loopStart.
+ * @param {object} audioData - The audio data containing the source AudioBuffer.
+ * @param {number} loopStart - The desired start time in seconds for the loop.
+ * @param {BaseAudioContext} audioContext - Any audio context, used to allocate the buffer.
+ * @returns {AudioBuffer}
+ */
+export function createRealignedBuffer(audioData, loopStart, audioContext) {
     const startSample = Math.floor((loopStart % audioData.audioBuffer.duration) * audioData.audioBuffer.sampleRate);
     const newBuffer = audioContext.createBuffer(audioData.audioBuffer.numberOfChannels, audioData.audioBuffer.length, audioData.audioBuffer.sampleRate);
 
@@ -138,6 +149,6 @@ export function createRealignedWavBlob(audioData, loopStart, audioContext) {
         const secondPart = oldChannelData.subarray(0, startSample);
         newChannelData.set(secondPart, firstPart.length);
     }
-    
-    return bufferToWav(newBuffer);
+
+    return newBuffer;
 }

@@ -10,6 +10,7 @@ import { toggleAllPlayback } from './controllers/playbackController.js';
 import { handleExport } from './controllers/exportController.js';
 import { handleAbletonExport } from './controllers/abletonAlsExporterController.js';
 import { handleDawProjectExport } from './controllers/dawProjectExporterController.js';
+import { handleMpcProjectExport } from './controllers/mpcProjectExporterController.js';
 import { handleDrag, handleDragEnd, changeZoom, applyZoom, handleWheelZoom } from './controllers/waveformInteraction.js';
 import { ZOOM_FACTOR } from './config.js';
 
@@ -25,6 +26,7 @@ function main() {
     dom.exportBtn.addEventListener('click', handleExport);
     dom.exportAlsBtn.addEventListener('click', handleAbletonExport);
     dom.exportDawProjectBtn.addEventListener('click', handleDawProjectExport);
+    dom.exportMpcBtn.addEventListener('click', handleMpcProjectExport);
 
     dom.exportOptionsBtn.addEventListener('click', (e) => {
         e.stopPropagation();
