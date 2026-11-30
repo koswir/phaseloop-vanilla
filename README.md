@@ -1,3 +1,8 @@
+> **This fork adds an Akai MPC export.** Try it at **https://phaseloop-mpc-export.netlify.app/**
+>
+> The red **Export MPC** button writes a ZIP holding an MPC project (`.xpj` + `_[ProjectData]` folder): each track becomes an MPC audio track, each scene a Clip Matrix row, each loop a looping clip. Unzip it on the MPC's drive and open the `.xpj` on the MPC hardware (made for MPC OS 3.10.1; the MPC desktop software cannot open these projects).
+> The code is on the [`feature/mpc-export`](https://github.com/koswir/phaseloop-vanilla/tree/feature/mpc-export) branch. Original project: [afta8/phaseloop-vanilla](https://github.com/afta8/phaseloop-vanilla).
+
 # phaseloop-vanilla
 
 This is a client-side web application built to solve a specific workflow problem for musicians, particularly those using looping software like the **Endlesss** app. In such apps, exported audio stems often don't start on the musical downbeat. This tool provides a simple solution: load one or more sets of loops (referred to as "Scenes"), visually set the correct start point on any track, and have that alignment instantly synchronized across all related tracks and scenes before exporting them as a new set of perfectly aligned audio files ready for any DAW.
