@@ -39,6 +39,36 @@ function askTempo(suggestion) {
     return bpm;
 }
 
+/**
+ * Turns a name into one that is safe as an MPC project name and as a file and folder name on
+ * FAT/exFAT drives: plain ASCII letters, digits, spaces and - _ ( ) [ ]. Dots become "-":
+ * the project name is the .xpj file name without its extension and also names the
+ * "<name>_[ProjectData]" folder.
+ */
+export function sanitizeProjectName(name) {
+    return name
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')    // ą -> a, é -> e ...
+        .replace(/ł/g, 'l').replace(/Ł/g, 'L')
+        .replace(/\./g, '-')
+        .replace(/[^A-Za-z0-9 _()\[\]-]+/g, ' ')            // plain ASCII only, to be safe on the MPC
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 40)
+        .trim();
+}
+
+function askProjectName(suggestion) {
+    const answer = window.prompt(
+        'MPC project name.\n' +
+        'The ZIP holds <name>.xpj and the folder <name>_[ProjectData]. To rename the project later, ' +
+        'use Save As on the MPC (renaming the .xpj file alone loses its samples).',
+        suggestion);
+    if (answer === null) return null;
+    const name = sanitizeProjectName(answer);
+    if (!name) throw new Error('The project name is empty.');
+    return name;
+}
+
 async function sha256Hex(bytes) {
     const digest = await crypto.subtle.digest('SHA-256', bytes);
     return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
@@ -59,6 +89,9 @@ export async function handleMpcProjectExport() {
     try {
         const bpm = askTempo(suggestTempo(scenes));
         if (bpm === null) return;
+        const projectName = askProjectName(sanitizeProjectName(
+            `${exportSelectedOnly ? scenes[0].name : 'PhaseLoop'} ${String(bpm).replace('.', '-')}bpm`));
+        if (projectName === null) return;
 
         button.disabled = true;
         buttonText.textContent = 'Building...';
@@ -104,8 +137,6 @@ export async function handleMpcProjectExport() {
 
         const { xpjText } = buildMpcProject({ bpm, trackCount: tracks.length, scenes: mpcScenes });
 
-        const baseName = exportSelectedOnly ? `PhaseLoop_${scenes[0].name}` : 'PhaseLoop_session';
-        const projectName = `${baseName}_${bpm}bpm`.replace(/[\\/:*?"<>|\s]+/g, '_');
         const zip = new JSZip();
         zip.file(`${projectName}.xpj`, gzipXpj(xpjText));
         const dataFolder = zip.folder(`${projectName}_[ProjectData]`);
