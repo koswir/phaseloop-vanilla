@@ -63,19 +63,20 @@ function showExportDialog({ suggestion, scenes, exportSelectedOnly }) {
             <form class="w-full max-w-md bg-gray-800 text-white rounded-xl shadow-2xl p-6 space-y-4" novalidate>
                 <h2 class="text-xl font-bold">Export MPC project</h2>
                 <label class="block space-y-1">
-                    <span class="text-sm text-gray-300">Tempo (BPM)</span>
-                    <input name="bpm" type="text" inputmode="decimal" autocomplete="off"
-                        class="w-full rounded-lg bg-gray-900 border border-gray-600 px-3 py-2 focus:outline-none focus:border-[#e81f40]">
-                    <span class="block text-xs text-gray-400" data-role="bpm-note"></span>
-                </label>
-                <label class="block space-y-1">
                     <span class="text-sm text-gray-300">Project name</span>
                     <input name="name" type="text" maxlength="60" autocomplete="off"
                         class="w-full rounded-lg bg-gray-900 border border-gray-600 px-3 py-2 focus:outline-none focus:border-[#e81f40]">
                     <span class="block text-xs text-gray-400" data-role="name-note"></span>
                 </label>
+                <label class="block space-y-1">
+                    <span class="text-sm text-gray-300">Tempo (BPM)</span>
+                    <input name="bpm" type="text" inputmode="decimal" autocomplete="off"
+                        class="w-full rounded-lg bg-gray-900 border border-gray-600 px-3 py-2 focus:outline-none focus:border-[#e81f40]">
+                    <span class="block text-xs text-gray-400" data-role="bpm-note"></span>
+                </label>
                 <p class="text-sm text-rose-400 hidden" data-role="error"></p>
-                <div class="flex justify-end space-x-3 pt-2">
+                <div class="flex items-center justify-end space-x-3 pt-2">
+                    <span class="mr-auto text-xs text-gray-500">MPC export v3</span>
                     <button type="button" data-role="cancel" class="bg-gray-600 hover:bg-gray-500 font-bold py-2 px-4 rounded-lg">Cancel</button>
                     <button type="submit" class="bg-[#e81f40] hover:bg-[#c8102e] font-bold py-2 px-4 rounded-lg">Export</button>
                 </div>
@@ -125,7 +126,7 @@ function showExportDialog({ suggestion, scenes, exportSelectedOnly }) {
         });
 
         document.body.appendChild(overlay);
-        (suggestion.bpm ? nameInput : bpmInput).focus();
+        nameInput.focus();
         nameInput.select();
     });
 }
